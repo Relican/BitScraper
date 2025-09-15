@@ -1,4 +1,4 @@
-import requests
+import requests, os
 from bs4 import BeautifulSoup
 from time import sleep
 from datetime import datetime
@@ -17,9 +17,10 @@ def scrap_bitcoin_price(url):
 
         for price in item_prices:
             print(price.get_text(strip=True))
-            my_file = open(r"H:\BitCourse.csv", "a")
-            my_file.write(str(datetime.now()) + ', ' + str(price.get_text(strip=True)) + '\n')
-            my_file.close()
+
+            with open(os.path.join(os.getcwd(), "BitCourse.txt"), "a") as file:
+                file.write(str(datetime.now()) + ' | ' + str(price.get_text(strip=True)) + '\n')
+
     else:
         print(f"Failed to retrieve the page. Status code: {response.status_code}")
         print(response)
@@ -27,4 +28,4 @@ def scrap_bitcoin_price(url):
 
 while True:
     scrap_bitcoin_price(url)
-    sleep(60)
+    sleep(300)
