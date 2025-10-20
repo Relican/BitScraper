@@ -41,7 +41,7 @@ async def average_value(callback: CallbackQuery):
 @dp.message(CommandStart())
 async def command_start_handler(message: Message) -> None:
     await message.answer(
-        f"Привет! Я бот Ашота Антоняна. У меня есть данные по курсу Bitcoin с 04.09 по 18.09. Пожалуйста, используйте меню.",
+        f"Привет! Я бот Ашота Антоняна. У меня есть данные по курсу Bitcoin с 04.09 по 18.09. Пожалуйста, используйте кнопки ниже.",
         reply_markup=builder.as_markup())
 
 
