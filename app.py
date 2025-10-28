@@ -5,7 +5,7 @@ from datetime import date
 
 app = Dash(__name__)
 
-data = pd.read_excel("BitCourse.xlsx")
+data = pd.read_excel("utils/BitCourse.xlsx")
 
 app.layout = html.Div([
     html.H1('График изменения курса биткоина', style={'color': 'blue'}),
@@ -37,6 +37,8 @@ def display_chart(start_date, end_date):
     fig.add_trace(
         go.Scatter(x=df["datetime"], y=df["median"], line=dict(color='grey', dash='dot', ), name="Медианное значение"))
     fig.update_layout(autosize=True, height=600)
+    fig.update_xaxes(type="date", tickformat="%d.%m.%Y")
+
     return fig
 
 
